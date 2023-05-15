@@ -23,8 +23,7 @@ public class WebModule extends ServletModule {
 
     @Override
     protected void configureServlets() {
-        filter("/").through(OverrideFilter.class);
-        filter("/manifest.json").through(OverrideFilter.class);
+        filter("/*").through(OverrideFilter.class);
         filter("/api/*").through(ThrottlingFilter.class);
         filter("/api/media/*").through(MediaFilter.class);
         serve("/api/socket").with(AsyncSocketServlet.class);
